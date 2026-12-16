@@ -63,11 +63,11 @@ function handleTaskDrop(event){
 
 
   return (
-    <div>
+      <div className="task-card-shell">
 
       {
         isEditing ? (
-          <form onSubmit={handleSave}>
+          <form className="edit-task-form" onSubmit={handleSave}>
             <input type="text" 
             value={title}
             onChange={(e)=> setTitle(e.target.value)} />
@@ -94,15 +94,16 @@ function handleTaskDrop(event){
           </form>
 
         ) : (
-          <div draggable={true} className="task-card" 
+          <article draggable={true} className={`task-card${columnId === 3 ? ' task-arrived' : ''}`}
             onDragStart={handleDragStart} 
             onDragOver={(event)=> {
               event.preventDefault();
             }}
             onDrop={handleTaskDrop}>
+            <span className="ticket-number">MATRIKA · No. {String(task.id).padStart(6, '0')}</span>
             <h3>{task.title}</h3>
             <p>{task.description}</p>
-            <span>Priority: {task.priority}</span>
+            <span className={`priority priority-${String(task.priority).toLowerCase()}`}><i aria-hidden="true" />{task.priority} priority</span>
 
             <button onClick={handleEdit} className="edit-btn">
               Edit
@@ -111,7 +112,7 @@ function handleTaskDrop(event){
             <button onClick={()=> deleteTask(columnId, task.id)} className="delete-btn">
               Delete
             </button>
-            </div>
+            </article>
 
         )
       }

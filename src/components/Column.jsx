@@ -2,6 +2,11 @@ import { useState } from 'react'
 import TaskCard from './TaskCard';
 
 const Column = ({column, addTask, updateTask, deleteTask, moveTask, reorderTask}) => {
+  const stationArea = {
+    1: { title: 'Ticket Office', note: 'Awaiting departure.' },
+    2: { title: 'On the Platform', note: 'Currently in motion.' },
+    3: { title: 'Arrived', note: 'Journey completed.' }
+  }[column.id] || { title: column.title, note: '' };
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -51,16 +56,19 @@ const Column = ({column, addTask, updateTask, deleteTask, moveTask, reorderTask}
   }
 
   return (
-    <div className="column" onDragOver={handleDragOver} onDrop={handleDrop}>
-      <h2>{column.title}</h2>
+    <section className={`column destination-${column.id}`} onDragOver={handleDragOver} onDrop={handleDrop} aria-label={stationArea.title}>
+      <div className="destination-sign">
+        <span className="destination-number">{String(column.id).padStart(2, '0')}</span>
+        <div><h2>{stationArea.title}</h2><p>{stationArea.note}</p></div>
+      </div>
 
-      <button onClick={()=> setShowForm(true)} className="add-task-btn">
+      <button onClick={()=> setShowForm(true)} className="add-task-btn" aria-expanded={showForm}>
         + Add Task
       </button>
 
       {
         showForm && (
-          <form onSubmit={handleSubmit}>
+          <form className="task-form" onSubmit={handleSubmit}>
             <h3>Add a new task</h3>
 
             <input type="text"
@@ -103,7 +111,7 @@ const Column = ({column, addTask, updateTask, deleteTask, moveTask, reorderTask}
           />
         )
         })}
-    </div>
+    </section>
   )
 }
 

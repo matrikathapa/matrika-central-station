@@ -2,7 +2,7 @@ import Column from './Column';
 
 const Board = ({columns, addTask, updateTask, deleteTask, moveTask, reorderTask}) => {
   return (
-    <div className="board">
+    <div className="station-board" aria-label="Task destinations">
       {columns.map((column)=>{
           return (
           <Column

@@ -279,13 +279,20 @@ function App(){
   }
 
   return(
-    <div className="board">
-      <h1>My Kanban Board</h1>
+    <main className="app-shell">
+      <header className="station-header">
+        <div className="station-mark" aria-hidden="true"><span>M</span></div>
+        <p className="station-kicker">EST. FOR THE JOURNEY AHEAD</p>
+        <h1>Matrika Central Station</h1>
+        <p className="station-tagline">Every task has a destination.</p>
+      </header>
 
       <div className="history-controls">
+            <span className="history-label">Journey history</span>
             <button
                 onClick={Undo}
                 disabled={history.past.length === 0}
+                aria-label="Undo last change"
             >
                 ↶ Undo
             </button>
@@ -293,13 +300,14 @@ function App(){
             <button
                 onClick={Redo}
                 disabled={history.future.length === 0}
+                aria-label="Redo last undone change"
             >
                 ↷ Redo
             </button>
       </div>
 
       <Board columns={columns} addTask={addTask} updateTask={updateTask} deleteTask={deleteTask} moveTask={moveTask} reorderTask={reorderTask}/>
-    </div>
+    </main>
   )
 }
 
