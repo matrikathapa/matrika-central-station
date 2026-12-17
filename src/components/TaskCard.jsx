@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 const TaskCard = ({ task, columnId, updateTask, deleteTask, reorderTask }) => {
   const [isEditing, setIsEditing] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const [title, setTitle] = useState(task.title);
   const [description, setDescription] = useState(task.description);
   const [priority, setPriority] = useState(task.priority);
@@ -33,9 +34,14 @@ const TaskCard = ({ task, columnId, updateTask, deleteTask, reorderTask }) => {
   }
 
   function handleDragStart(event) {
+    setIsDragging(true);
     event.dataTransfer.setData("taskId", String(task.id));
     event.dataTransfer.setData("sourceColumnId", String(columnId));
 
+}
+
+function handleDragEnd() {
+  setIsDragging(false);
 }
 
 
@@ -68,6 +74,7 @@ function handleTaskDrop(event){
       {
         isEditing ? (
           <form className="edit-task-form" onSubmit={handleSave}>
+            <h3 className="service-form-heading">REVISE TICKET</h3>
             <input type="text" 
             value={title}
             onChange={(e)=> setTitle(e.target.value)} />
@@ -85,33 +92,36 @@ function handleTaskDrop(event){
               <option value="High">High</option>
             </select>
 
-            <button type="submit">Save</button>
-
-            <button type="button" onClick={()=> setIsEditing(false)}>
-              Cancel
-            </button>
+            <div className="service-form-actions">
+              <button type="submit">Save</button>
+              <button type="button" onClick={()=> setIsEditing(false)}>Cancel</button>
+            </div>
 
           </form>
 
         ) : (
-          <article draggable={true} className={`task-card${columnId === 3 ? ' task-arrived' : ''}`}
+          <article draggable={true} className={`task-card${columnId === 3 ? ' task-arrived' : ''}${isDragging ? ' is-dragging' : ''}`}
             onDragStart={handleDragStart} 
+            onDragEnd={handleDragEnd}
             onDragOver={(event)=> {
               event.preventDefault();
             }}
             onDrop={handleTaskDrop}>
-            <span className="ticket-number">MATRIKA · No. {String(task.id).padStart(6, '0')}</span>
+            <span className="ticket-number">MATRIKA · No. {String(task.id).slice(-6).padStart(6, '0')}</span>
             <h3>{task.title}</h3>
             <p>{task.description}</p>
-            <span className={`priority priority-${String(task.priority).toLowerCase()}`}><i aria-hidden="true" />{task.priority} priority</span>
+            <div className="ticket-footer">
+              <span className={`priority priority-${String(task.priority).toLowerCase()}`}><i aria-hidden="true" />{task.priority} priority</span>
+              <div className="ticket-actions">
+                <button onClick={handleEdit} className="edit-btn">
+                  Edit
+                </button>
 
-            <button onClick={handleEdit} className="edit-btn">
-              Edit
-            </button>
-
-            <button onClick={()=> deleteTask(columnId, task.id)} className="delete-btn">
-              Delete
-            </button>
+                <button onClick={()=> deleteTask(columnId, task.id)} className="delete-btn">
+                  Delete
+                </button>
+              </div>
+            </div>
             </article>
 
         )

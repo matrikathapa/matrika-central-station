@@ -3,11 +3,12 @@ import TaskCard from './TaskCard';
 
 const Column = ({column, addTask, updateTask, deleteTask, moveTask, reorderTask}) => {
   const stationArea = {
-    1: { title: 'Ticket Office', note: 'Awaiting departure.' },
-    2: { title: 'On the Platform', note: 'Currently in motion.' },
-    3: { title: 'Arrived', note: 'Journey completed.' }
-  }[column.id] || { title: column.title, note: '' };
+    1: { title: 'Ticket Office', note: 'Awaiting departure.', stage: 'TO DO', emptyMessage: 'No tickets awaiting departure.' },
+    2: { title: 'On the Platform', note: 'Currently in motion.', stage: 'IN PROGRESS', emptyMessage: 'This platform is currently clear.' },
+    3: { title: 'Arrived', note: 'Journey completed.', stage: 'DONE', emptyMessage: 'No journeys completed yet.' }
+  }[column.id] || { title: column.title, note: '', stage: '', emptyMessage: 'No tasks in this destination.' };
   const [showForm, setShowForm] = useState(false);
+  const [isDragOver, setIsDragOver] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [priority, setPriority] = useState('Medium');
@@ -41,10 +42,21 @@ const Column = ({column, addTask, updateTask, deleteTask, moveTask, reorderTask}
     event.preventDefault();
   }
 
+  function handleDragEnter(){
+    setIsDragOver(true);
+  }
+
+  function handleDragLeave(event){
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setIsDragOver(false);
+    }
+  }
+
 
   function handleDrop(event){
      
     event.preventDefault();
+    setIsDragOver(false);
 
     const taskId = event.dataTransfer.getData("taskId");
 
@@ -56,10 +68,10 @@ const Column = ({column, addTask, updateTask, deleteTask, moveTask, reorderTask}
   }
 
   return (
-    <section className={`column destination-${column.id}`} onDragOver={handleDragOver} onDrop={handleDrop} aria-label={stationArea.title}>
+    <section className={`column destination-${column.id}${isDragOver ? ' is-drop-target' : ''}`} onDragEnter={handleDragEnter} onDragLeave={handleDragLeave} onDragOver={handleDragOver} onDrop={handleDrop} aria-label={stationArea.title}>
       <div className="destination-sign">
         <span className="destination-number">{String(column.id).padStart(2, '0')}</span>
-        <div><h2>{stationArea.title}</h2><p>{stationArea.note}</p></div>
+        <div><h2>{stationArea.title}</h2><p>{stationArea.note}</p>{stationArea.stage && <span className="destination-stage">· {stationArea.stage}</span>}</div>
       </div>
 
       <button onClick={()=> setShowForm(true)} className="add-task-btn" aria-expanded={showForm}>
@@ -69,7 +81,7 @@ const Column = ({column, addTask, updateTask, deleteTask, moveTask, reorderTask}
       {
         showForm && (
           <form className="task-form" onSubmit={handleSubmit}>
-            <h3>Add a new task</h3>
+            <h3 className="service-form-heading">ISSUE A NEW TICKET</h3>
 
             <input type="text"
             placeholder='Task Title'
@@ -90,14 +102,17 @@ const Column = ({column, addTask, updateTask, deleteTask, moveTask, reorderTask}
               <option value="High">High</option>
             </select>
 
-            <button type="submit">Add Task</button>
-
-            <button
-            type="button"
-            onClick={()=> setShowForm(false)}>Cancel</button>
+            <div className="service-form-actions">
+              <button type="submit">Add Task</button>
+              <button type="button" onClick={()=> setShowForm(false)}>Cancel</button>
+            </div>
           </form>
         )
       }
+
+      {column.tasks.length === 0 && (
+        <p className="column-empty-state">{stationArea.emptyMessage}</p>
+      )}
 
       {column.tasks.map((task)=>{
           return (

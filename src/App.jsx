@@ -1,8 +1,16 @@
 import { useEffect, useState } from 'react'
 import { initialColumns } from './data/initialData';
 import Board from './components/Board';
+import StationCanopy from './components/StationCanopy';
 
 function App(){
+
+  const [clockTime, setClockTime] = useState(() => new Date());
+  const clockSeconds = clockTime.getSeconds();
+  const clockMinutes = clockTime.getMinutes() + clockSeconds / 60;
+  const hourHandAngle = (clockTime.getHours() % 12) * 30 + clockMinutes * 0.5;
+  const minuteHandAngle = clockMinutes * 6;
+  const clockLabel = clockTime.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 
   const [history, setHistory] = useState(()=>{
     const savedColumns = localStorage.getItem("kanban-board");
@@ -15,10 +23,18 @@ function App(){
   });
 
   const columns = history.present
+  const taskCount = columns.reduce((total, column) => total + column.tasks.length, 0);
+  const countInColumn = (columnId) =>
+    columns.find((column) => column.id === columnId)?.tasks.length ?? 0;
 
   useEffect(()=>{
     localStorage.setItem("kanban-board", JSON.stringify(columns))
   }, [columns]);
+
+  useEffect(() => {
+    const clockTimer = window.setInterval(() => setClockTime(new Date()), 1000);
+    return () => window.clearInterval(clockTimer);
+  }, []);
 
 
   function updateHistory(newColumns){
@@ -280,14 +296,39 @@ function App(){
 
   return(
     <main className="app-shell">
+      <StationCanopy />
       <header className="station-header">
-        <div className="station-mark" aria-hidden="true"><span>M</span></div>
-        <p className="station-kicker">EST. FOR THE JOURNEY AHEAD</p>
-        <h1>Matrika Central Station</h1>
-        <p className="station-tagline">Every task has a destination.</p>
+        <div className="station-identity">
+          <div className="station-mark" aria-hidden="true"><span>M</span></div>
+          <p className="station-kicker">EST. FOR THE JOURNEY AHEAD</p>
+          <h1>Matrika Central Station</h1>
+          <div className="identity-rule" aria-hidden="true"><span>✦</span></div>
+          <p className="station-tagline">Every task has a destination.</p>
+        </div>
+        <div className="station-clock" role="img" aria-label={`Heritage railway station clock showing ${clockLabel}`}>
+          <span className="clock-number clock-twelve">XII</span>
+          <span className="clock-number clock-three">III</span>
+          <span className="clock-number clock-six">VI</span>
+          <span className="clock-number clock-nine">IX</span>
+          <i className="clock-hour-hand" style={{ '--hand-angle': `${hourHandAngle}deg` }} /><i className="clock-minute-hand" style={{ '--hand-angle': `${minuteHandAngle}deg` }} /><i className="clock-pin" />
+        </div>
       </header>
 
-      <div className="history-controls">
+      <section className="station-info" aria-label="Station information">
+        <div className="departure-board" aria-label="Live task summary">
+          <div className="departure-heading">
+            <span aria-hidden="true">✦</span>
+            <span>DEPARTURES &amp; ARRIVALS</span>
+            <span className="board-live-marker">LIVE REGISTER</span>
+          </div>
+          <div className="departure-stats">
+            <div className="departure-stat"><span className="stat-label">Total journeys</span><strong>{taskCount}</strong></div>
+            <div className="departure-stat"><span className="stat-label">Awaiting departure</span><strong>{countInColumn(1)}</strong></div>
+            <div className="departure-stat"><span className="stat-label">Currently in motion</span><strong>{countInColumn(2)}</strong></div>
+            <div className="departure-stat"><span className="stat-label">Arrived</span><strong>{countInColumn(3)}</strong></div>
+          </div>
+          <div className="departure-board-footer">
+            <div className="history-controls">
             <span className="history-label">Journey history</span>
             <button
                 onClick={Undo}
@@ -304,7 +345,10 @@ function App(){
             >
                 ↷ Redo
             </button>
-      </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <Board columns={columns} addTask={addTask} updateTask={updateTask} deleteTask={deleteTask} moveTask={moveTask} reorderTask={reorderTask}/>
     </main>
