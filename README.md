@@ -1,67 +1,132 @@
-# Matrika Central Station
+# 🚉 Matrika Central Station
 
-Matrika Central Station is a React Kanban board inspired by vintage heritage railway stations. The three destinations are Ticket Office, On the Platform, and Arrived.
+A vintage heritage railway station-inspired Kanban board built with **React and Vite**.
 
-## Features
+Matrika Central Station transforms everyday task management into a railway journey. Organise tasks across three destinations: **Ticket Office**, **On the Platform**, and **Arrived**.
 
-- Create, edit, and delete tasks
-- Drag tasks between columns and reorder them within a column
-- Save the board in browser LocalStorage
-- Undo and redo changes during the current session
-- View task priorities and a live summary of the board
-- Use the responsive railway themed interface on desktop, tablet, and mobile
+## ✨ Features
 
-## Technology
+- **Task Management:** Create, edit, and delete tasks.
+- **Drag and Drop:** Move tasks between columns and reorder them within a column.
+- **Undo & Redo:** Reverse or restore recent board changes.
+- **Local Storage:** Automatically preserve your board data in the browser.
+- **Task Priorities:** Identify task priorities at a glance.
+- **Live Board Summary:** Track tasks across all three destinations.
+- **Empty States:** Display contextual messages when a column has no tasks.
+- **Responsive Design:** Enjoy the experience across desktop, tablet, and mobile devices.
+- **Custom Visual Identity:** A vintage railway station aesthetic with a station clock, departure-board-inspired summary, and ticket-style task cards.
 
-- React and React DOM
-- Vite with the React plugin
-- JavaScript, CSS, and SVG
-- Oxlint for linting
+## 🛠️ Built With
 
-## Getting started
+- **React** — UI development and component-based architecture.
+- **JavaScript** — Application logic and state management.
+- **Vite** — Development server and build tooling.
+- **CSS** — Styling, layouts, and responsive design.
+- **SVG** — Scalable visual elements and icons.
+- **Oxlint** — Code linting.
 
-Use Node.js 20.19 or later in the 20.x release line, or Node.js 22.12 or later. Git is also required to clone the repository.
+## 🚀 Getting Started
 
-Replace `OWNER` and `REPOSITORY` with the GitHub repository details.
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/) — Version 20.19+ or 22.12+.
+- npm — Included with Node.js.
+- Git — To clone the repository.
+
+### Installation
+
+1. Clone the repository:
 
 ```bash
-git clone https://github.com/OWNER/REPOSITORY.git matrika-central-station
+git clone https://github.com/matrikathapa/matrika-central-station.git
+```
+
+2. Navigate to the project directory:
+
+```bash
 cd matrika-central-station
+```
+
+3. Install dependencies:
+
+```bash
 npm ci
+```
+
+4. Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite. Use these commands to create and preview a production build.
+Open the local URL displayed in your terminal to explore the application.
+
+### Production Build
+
+To create a production build:
 
 ```bash
 npm run build
+```
+
+To preview the production build locally:
+
+```bash
 npm run preview
 ```
 
-Run `npm run lint` to check the source with Oxlint.
+### Linting
 
-## Project structure
+Run Oxlint to check the source code:
 
-```text
-src/
-  App.jsx                    Board state, history, persistence, and station header
-  main.jsx                   React entry point
-  index.css                  Visual styling and responsive layouts
-  components/
-    Board.jsx                Renders the destinations
-    Column.jsx               Destination, task creation, and drop target
-    TaskCard.jsx             Ticket display, editing, and drag handling
-    StationCanopy.jsx        Decorative station canopy SVG
-  data/
-    initialData.js           Initial board and sample tasks
-public/
-  matrika-icon.svg                Browser icon
-index.html                   Vite HTML entry point
-vite.config.js               Vite configuration
+```bash
+npm run lint
 ```
 
-The board is saved in the browser's LocalStorage. Undo and redo history lasts for the current session.
+## 📁 Project Structure
 
-## Deployment
+```text
+matrika-central-station/
+├── public/
+│   └── matrika-icon.svg
+├── src/
+│   ├── components/
+│   │   ├── Board.jsx
+│   │   ├── Column.jsx
+│   │   ├── TaskCard.jsx
+│   │   └── StationCanopy.jsx
+│   ├── data/
+│   │   └── initialData.js
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
 
-GitHub Pages is planned for the initial deployment. Deployment configuration is not included yet.
+## 💾 Data Persistence
+
+The board uses the browser's **LocalStorage** to preserve tasks between visits.
+
+Undo and redo history is maintained during the current session.
+
+## 🌐 Deployment
+
+The project is planned for deployment using **GitHub Pages**.
+
+Deployment configuration will be added as part of the release process.
+
+## 👩‍💻 Author
+
+**Matrika**
+
+GitHub: [@matrikathapa](https://github.com/matrikathapa)
+
+---
+
+*Every task has a destination. Every journey has a place to arrive.*
