@@ -21,18 +21,3 @@ const Board = ({columns, addTask, updateTask, deleteTask, moveTask, reorderTask}
 }
 
 export default Board
-
-
-
-// What about the optional features?
-// Remember, we deliberately kept the scope limited.
-
-// These are not required for our first release:
-// - Multiple boards.
-// - Labels and tags.
-// - Priority filters.
-// - Due dates.
-// - Search functionality.
-// - Authentication.
-// - Advanced animations.
-// We can revisit them later if there's a genuine reason.

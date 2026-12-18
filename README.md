@@ -1,16 +1,67 @@
-# React + Vite
+# Matrika Central Station
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Matrika Central Station is a React Kanban board inspired by vintage heritage railway stations. The three destinations are Ticket Office, On the Platform, and Arrived.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Create, edit, and delete tasks
+- Drag tasks between columns and reorder them within a column
+- Save the board in browser LocalStorage
+- Undo and redo changes during the current session
+- View task priorities and a live summary of the board
+- Use the responsive railway themed interface on desktop, tablet, and mobile
 
-## React Compiler
+## Technology
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React and React DOM
+- Vite with the React plugin
+- JavaScript, CSS, and SVG
+- Oxlint for linting
 
-## Expanding the Oxlint configuration
+## Getting started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Use Node.js 20.19 or later in the 20.x release line, or Node.js 22.12 or later. Git is also required to clone the repository.
+
+Replace `OWNER` and `REPOSITORY` with the GitHub repository details.
+
+```bash
+git clone https://github.com/OWNER/REPOSITORY.git matrika-central-station
+cd matrika-central-station
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Use these commands to create and preview a production build.
+
+```bash
+npm run build
+npm run preview
+```
+
+Run `npm run lint` to check the source with Oxlint.
+
+## Project structure
+
+```text
+src/
+  App.jsx                    Board state, history, persistence, and station header
+  main.jsx                   React entry point
+  index.css                  Visual styling and responsive layouts
+  components/
+    Board.jsx                Renders the destinations
+    Column.jsx               Destination, task creation, and drop target
+    TaskCard.jsx             Ticket display, editing, and drag handling
+    StationCanopy.jsx        Decorative station canopy SVG
+  data/
+    initialData.js           Initial board and sample tasks
+public/
+  matrika-icon.svg                Browser icon
+index.html                   Vite HTML entry point
+vite.config.js               Vite configuration
+```
+
+The board is saved in the browser's LocalStorage. Undo and redo history lasts for the current session.
+
+## Deployment
+
+GitHub Pages is planned for the initial deployment. Deployment configuration is not included yet.
