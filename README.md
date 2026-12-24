@@ -117,9 +117,12 @@ Undo and redo history is maintained during the current session.
 
 ## 🌐 Deployment
 
-The project is planned for deployment using **GitHub Pages**.
+This project is deployed on **Netlify**.
 
-Deployment configuration will be added as part of the release process.
+- **Live Website:** https://matrika-central-station.netlify.app/
+- **Source Code:** https://github.com/matrikathapa/matrika-central-station
+
+Continuous deployment is enabled through GitHub. Every push to the `main` branch automatically triggers a new production deployment.
 
 ## 👩‍💻 Author
 
@@ -130,3 +133,10 @@ GitHub: [@matrikathapa](https://github.com/matrikathapa)
 ---
 
 *Every task has a destination. Every journey has a place to arrive.*
+
+
+## 🚂 Live Demo
+
+**[Visit Matrika Central Station](https://matrika-central-station.netlify.app/)**
+
+Explore the interactive Kanban Board, manage tasks across platforms, and experience the heritage railway station-inspired interface.
